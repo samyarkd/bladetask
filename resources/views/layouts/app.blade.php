@@ -20,7 +20,7 @@
 </head>
 
 <body class="app-body">
-    <div class="app-shell">
+    <div class="app-shell" x-data="{cart: []}">
         <header class="site-header">
             <div class="site-header__inner">
                 <!-- Logo -->

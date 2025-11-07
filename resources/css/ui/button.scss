@@ -17,6 +17,10 @@
         outline-offset: 2px;
     }
 
+    &:hover {
+        outline: 1px solid rgba($color: #000000, $alpha: 0.1);
+    }
+
     &--dark {
         background: var(--color-dark);
         color: #fff;

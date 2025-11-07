@@ -12,10 +12,10 @@
         (function registerProductsContext() {
             const register = () => {
                 Alpine.data('productscontext', () => ({
-                    cart: [],
                     products: @json($data),
 
-                    addToCart(pId) {
+                    addToCart(pId, e) {
+                        e.stopPropagation()
                         if (!this.cart.includes(pId)) {
                             this.cart.push(pId)
                         }
@@ -39,12 +39,25 @@
     <div class="content-grid" x-data="productscontext">
 
         <!-- Products -->
-        <section>
+        <section class="products">
             <template x-for="product in products">
-                <div class="card" @click="addToCart(product.id)">
-                    <img :alt="product.title" :src="product.image" />
-                    <h2 class="section-title" x-text="product.title"></h2>
-                    <p class="section-subtitle" x-text="product.description"></p>
+                <div class="products__item">
+                    <div>
+                        <!-- image -->
+                        <img loading="lazy" :alt="product.title" :src="product.image" />
+                        <!-- title -->
+                        <h2 class="section-title" x-text="product.title"></h2>
+                        <!-- price -->
+                        <p x-text="'$'+product.price"></p>
+                        <!-- desc -->
+                        <p class="section-subtitle" x-text="product.description"></p>
+                    </div>
+                    <button x-show="!cart.includes(product.id)" class="button button--dark"
+                        @click="addToCart(product.id, $event)">Add to
+                        cart</button>
+
+                    <button x-show="cart.includes(product.id)" class="button " @click="removeFromCart(product.id)">Remove
+                        from cart</button>
                 </div>
             </template>
         </section>
@@ -64,7 +77,7 @@
                             <h5 x-text="item.title"></h5>
                             <span x-text="'$'+item.price"></span>
                         </div>
-                        <button @click="removeFromCart(item.id)" class="button button--accent button--icon">
+                        <button @click="removeFromCart(item.id)" class="button button--icon">
                             <x-css-trash />
                         </button>
                     </div>
