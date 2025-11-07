@@ -22,6 +22,32 @@
         display: flex;
         align-items: center;
         gap: 1rem;
+
+        & .brand-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.75rem;
+            height: 2.75rem;
+            border-radius: 50%;
+            background: var(--color-accent);
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.125rem;
+        }
+
+        & .site-title {
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        & .site-subtitle {
+            margin: 0.25rem 0 0;
+            font-size: 0.85rem;
+            color: var(--color-muted);
+        }
     }
 
     &__nav {

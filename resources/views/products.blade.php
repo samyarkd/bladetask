@@ -8,44 +8,68 @@
 @endphp
 
 @section('content')
-    <div class="content-grid">
-        <section class="card card--primary">
-            <h2 class="section-title">Alpine.js Section</h2>
-            <p class="section-subtitle">
-                This area is rendered entirely with Blade and enhanced with Alpine.js directives.
-            </p>
+    <script>
+        (function registerProductsContext() {
+            const register = () => {
+                Alpine.data('productscontext', () => ({
+                    cart: [],
+                    products: @json($data),
 
-            <div x-data="{ open: true, count: 1 }" class="alpine-panel">
-                <div class="alpine-panel__header">
-                    <span class="alpine-panel__title">Alpine state toggle</span>
-                    <button class="button button--dark" x-on:click="open = ! open"
-                        x-text="open ? 'Close' : 'Open'"></button>
+                    addToCart(pId) {
+                        if (!this.cart.includes(pId)) {
+                            this.cart.push(pId)
+                        }
+                    },
+
+                    removeFromCart(pId) {
+                        if (this.cart.includes(pId)) {
+                            this.cart = this.cart.filter(id => id !== pId)
+                        }
+                    }
+                }));
+            };
+
+            if (window.Alpine) {
+                register();
+            } else {
+                document.addEventListener('alpine:init', register);
+            }
+        })();
+    </script>
+    <div class="content-grid" x-data="productscontext">
+
+        <!-- Products -->
+        <section>
+            <template x-for="product in products">
+                <div class="card" @click="addToCart(product.id)">
+                    <img :alt="product.title" :src="product.image" />
+                    <h2 class="section-title" x-text="product.title"></h2>
+                    <p class="section-subtitle" x-text="product.description"></p>
                 </div>
-
-                <div class="alpine-panel__body" x-show="open" x-transition>
-                    <p>
-                        Alpine handles the toggling and transitions here.
-                    </p>
-
-                    <div class="alpine-panel__actions">
-                        <button class="button button--accent" x-on:click="count++">
-                            Increment
-                        </button>
-                        <span class="count-display">Count: <span x-text="count"></span></span>
-                    </div>
-                </div>
-            </div>
+            </template>
         </section>
 
-        <aside class="sidebar">
-            <section>
-                <h2 class="section-title">React Widget</h2>
-                <p class="react-widget__intro">
-                    The container below is hydrated by React while everything else stays in Blade.
-                </p>
-
-                <div data-react-component="ExampleWidget" data-react-props='@json($widgetProps)'></div>
-            </section>
+        <!-- Cart Items -->
+        <aside class="cart">
+            <div class="cart__heading">
+                <h1>Cart Items</h1>
+                <span
+                    x-text="'$' + Math.round((products.filter(p => cart.includes(p.id)).reduce((p,c) => p + c.price, 0)*100))/100"></span>
+            </div>
+            <hr />
+            <div class="cart__list">
+                <template x-for="item in products">
+                    <div class="cart__list--item" x-transition x-show="cart.includes(item.id)">
+                        <div>
+                            <h5 x-text="item.title"></h5>
+                            <span x-text="'$'+item.price"></span>
+                        </div>
+                        <button @click="removeFromCart(item.id)" class="button button--accent button--icon">
+                            <x-css-trash />
+                        </button>
+                    </div>
+                </template>
+            </div>
         </aside>
     </div>
 @endsection

@@ -1,6 +1,9 @@
 @use 'sass:color';
-@use 'haeder.scss';
+@use 'ui/button.scss';
 @use 'mixins/utils.mixins.scss' as utils;
+
+@use 'haeder.scss';
+@use 'products.scss';
 
 :root {
     --font-family-sans:
@@ -23,6 +26,8 @@
 *::before,
 *::after {
     box-sizing: border-box;
+    padding: 0;
+    margin: 0;
 }
 
 body {
@@ -50,48 +55,11 @@ a {
     flex-direction: column;
 }
 
-.brand-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    border-radius: 50%;
-    background: var(--color-accent);
-    color: #fff;
-    font-weight: 700;
-    font-size: 1.125rem;
-}
-
-.site-title {
-    margin: 0;
-    font-size: 1.1rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-}
-
-.site-subtitle {
-    margin: 0.25rem 0 0;
-    font-size: 0.85rem;
-    color: var(--color-muted);
-}
-
 .site-main {
     @include utils.container;
 
     flex: 1;
     padding: 3rem 0 4rem;
-}
-
-.content-grid {
-    display: grid;
-    gap: 2rem;
-}
-
-@media (min-width: 1024px) {
-    .content-grid {
-        grid-template-columns: 2fr 1fr;
-    }
 }
 
 .card {
@@ -108,7 +76,7 @@ a {
 
 .section-title {
     margin: 0;
-    font-size: 1.6rem;
+    font-size: 1rem;
     font-weight: 600;
     color: var(--color-text);
 }
@@ -155,44 +123,6 @@ a {
     gap: 1rem;
 }
 
-.button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.55rem 1.2rem;
-    border-radius: 0.6rem;
-    border: none;
-    font-size: 0.9rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition:
-        background-color 0.2s ease,
-        transform 0.2s ease;
-}
-
-.button:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
-}
-
-.button--dark {
-    background: var(--color-dark);
-    color: #fff;
-}
-
-.button--dark:hover {
-    background: var(--color-dark-hover);
-}
-
-.button--accent {
-    background: var(--color-accent);
-    color: #fff;
-}
-
-.button--accent:hover {
-    background: var(--color-accent-hover);
-}
-
 .count-display {
     font-size: 0.95rem;
     color: var(--color-text);
@@ -232,9 +162,4 @@ a {
     font-size: 0.95rem;
     font-weight: 500;
     color: var(--color-text);
-}
-
-.sidebar {
-    display: grid;
-    gap: 2rem;
 }

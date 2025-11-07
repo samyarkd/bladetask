@@ -7,7 +7,9 @@ Route::get('/', function () {
 })->name('home');
 
 Route::get('/products', function () {
-    return view('products');
+    $response = file_get_contents('https://fakestoreapi.com/products');
+    $data = json_decode($response, true);
+    return view('products', ['data' => $data]);
 })->name('products');
 
 Route::get('/contact', function () {

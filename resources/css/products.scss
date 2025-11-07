@@ -1,0 +1,38 @@
+@use 'mixins/utils.mixins.scss' as utils;
+
+.content-grid {
+    display: grid;
+    gap: 2rem;
+    align-items: start;
+}
+
+@media (min-width: 1024px) {
+    .content-grid {
+        grid-template-columns: 2fr 1fr;
+    }
+}
+
+.cart {
+    position: sticky;
+    top: 5rem;
+
+    &__heading {
+        @include utils.centerbetween;
+    }
+
+    &__list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        overflow-y: auto;
+        padding-top: 1rem;
+        max-height: 70dvh;
+
+        &--item {
+            @include utils.centerbetween;
+            align-items: start;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+    }
+}
