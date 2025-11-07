@@ -14,26 +14,28 @@
         <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600" rel="stylesheet" />
 
         @viteReactRefresh
-        @vite(['resources/css/app.css', 'resources/js/app.tsx'])
+        @vite(['resources/css/app.scss', 'resources/js/app.tsx'])
     </head>
-    <body class="bg-slate-50 font-sans antialiased text-slate-900">
-        <div class="min-h-screen">
-            <header class="border-b border-slate-200 bg-white/70 backdrop-blur">
-                <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-                    <div class="flex items-center gap-3">
-                        <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 text-lg font-semibold text-white">
+    <body class="app-body">
+        <div class="app-shell">
+            <header class="site-header">
+                <div class="container site-header__inner">
+                    <div class="site-header__brand">
+                        <span class="brand-badge">
                             {{ str(config('app.name', 'Laravel'))->substr(0, 2)->upper() }}
                         </span>
                         <div>
-                            <h1 class="text-base font-semibold tracking-tight">{{ config('app.name', 'Laravel') }}</h1>
-                            <p class="text-sm text-slate-500">Blade + Alpine on the outside, React where you need it.</p>
+                            <h1 class="site-title">{{ config('app.name', 'Laravel') }}</h1>
+                            <p class="site-subtitle">Blade + Alpine on the outside, React where you need it.</p>
                         </div>
                     </div>
                 </div>
             </header>
 
-            <main class="mx-auto max-w-5xl px-6 py-10">
-                @yield('content')
+            <main class="site-main">
+                <div class="container">
+                    @yield('content')
+                </div>
             </main>
         </div>
     </body>
