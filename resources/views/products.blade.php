@@ -18,11 +18,8 @@
             <div x-data="{ open: true, count: 1 }" class="alpine-panel">
                 <div class="alpine-panel__header">
                     <span class="alpine-panel__title">Alpine state toggle</span>
-                    <button
-                        class="button button--dark"
-                        x-on:click="open = ! open"
-                        x-text="open ? 'Close' : 'Open'"
-                    ></button>
+                    <button class="button button--dark" x-on:click="open = ! open"
+                        x-text="open ? 'Close' : 'Open'"></button>
                 </div>
 
                 <div class="alpine-panel__body" x-show="open" x-transition>
@@ -47,10 +44,7 @@
                     The container below is hydrated by React while everything else stays in Blade.
                 </p>
 
-                <div
-                    data-react-component="ExampleWidget"
-                    data-react-props='@json($widgetProps)'
-                ></div>
+                <div data-react-component="ExampleWidget" data-react-props='@json($widgetProps)'></div>
             </section>
         </aside>
     </div>

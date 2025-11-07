@@ -1,0 +1,15 @@
+@mixin centerbetween {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+@mixin container {
+    margin: 0 auto;
+    width: min(100% - 3rem, 72rem);
+    padding: 0 1rem;
+
+    @media (min-width: 768px) {
+        padding: 0 1.5rem;
+    }
+}
