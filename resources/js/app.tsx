@@ -1,5 +1,5 @@
-import './bootstrap';
 import '../css/app.scss';
+import './bootstrap';
 
 import { createInertiaApp } from '@inertiajs/react';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
@@ -14,7 +14,7 @@ const inertiaRoot = document.getElementById('app');
 
 if (inertiaRoot && inertiaRoot.hasAttribute('data-page')) {
     createInertiaApp({
-        title: (title) => title ? `${title} - ${appName}` : appName,
+        title: (title) => (title ? `${title} - ${appName}` : appName),
         resolve: (name) => resolvePageComponent(`./pages/${name}.tsx`, import.meta.glob('./pages/**/*.tsx')),
         setup({ el, App, props }) {
             const root = createRoot(el);
@@ -32,42 +32,40 @@ const widgetRegistry: Record<string, ComponentType<Record<string, unknown>>> = {
 };
 
 const mountBladeWidgets = () => {
-    document
-        .querySelectorAll<HTMLElement>('[data-react-component]')
-        .forEach((element) => {
-            if (element.dataset.reactBootstrapped === 'true') {
-                return;
+    document.querySelectorAll<HTMLElement>('[data-react-component]').forEach((element) => {
+        if (element.dataset.reactBootstrapped === 'true') {
+            return;
+        }
+
+        const componentName = element.dataset.reactComponent;
+
+        if (!componentName) {
+            return;
+        }
+
+        const Component = widgetRegistry[componentName];
+
+        if (!Component) {
+            console.warn(`Unknown React widget "${componentName}".`);
+            return;
+        }
+
+        const propsPayload = element.dataset.reactProps;
+        let props: Record<string, unknown> = {};
+
+        if (propsPayload) {
+            try {
+                props = JSON.parse(propsPayload);
+            } catch (error) {
+                console.error(`Failed to parse props for "${componentName}".`, error);
             }
+        }
 
-            const componentName = element.dataset.reactComponent;
+        const root = createRoot(element);
+        root.render(<Component {...props} />);
 
-            if (!componentName) {
-                return;
-            }
-
-            const Component = widgetRegistry[componentName];
-
-            if (!Component) {
-                console.warn(`Unknown React widget "${componentName}".`);
-                return;
-            }
-
-            const propsPayload = element.dataset.reactProps;
-            let props: Record<string, unknown> = {};
-
-            if (propsPayload) {
-                try {
-                    props = JSON.parse(propsPayload);
-                } catch (error) {
-                    console.error(`Failed to parse props for "${componentName}".`, error);
-                }
-            }
-
-            const root = createRoot(element);
-            root.render(<Component {...props} />);
-
-            element.dataset.reactBootstrapped = 'true';
-        });
+        element.dataset.reactBootstrapped = 'true';
+    });
 };
 
 if (document.readyState === 'loading') {
