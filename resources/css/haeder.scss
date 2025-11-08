@@ -23,6 +23,7 @@
         align-items: center;
         gap: 1rem;
 
+        // logo
         & .brand-badge {
             display: inline-flex;
             align-items: center;
@@ -36,6 +37,12 @@
             font-size: 1.125rem;
         }
 
+        & > div {
+            display: none;
+            @include utils.for-tablet {
+                display: unset;
+            }
+        }
         & .site-title {
             margin: 0;
             font-size: 1.1rem;
@@ -51,10 +58,14 @@
     }
 
     &__nav {
-        display: flex;
+        display: none;
         list-style: none;
         align-items: center;
         gap: 3rem;
+
+        @include utils.for-tablet {
+            display: flex;
+        }
 
         & a.active {
             font-weight: 900;

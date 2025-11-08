@@ -1,3 +1,21 @@
+@mixin for-phone {
+    @media (min-width: 600px) {
+        @content;
+    }
+}
+
+@mixin for-tablet {
+    @media (min-width: 770px) {
+        @content;
+    }
+}
+
+@mixin for-desktop {
+    @media (min-width: 1024px) {
+        @content;
+    }
+}
+
 @mixin centerbetween {
     display: flex;
     justify-content: space-between;
@@ -9,7 +27,7 @@
     width: min(100% - 3rem, 72rem);
     padding: 0 1rem;
 
-    @media (min-width: 768px) {
+    @include for-tablet {
         padding: 0 1.5rem;
     }
 }

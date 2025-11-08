@@ -106,7 +106,7 @@
         <!-- Cart Items -->
         <aside class="cart">
             <div class="cart__heading">
-                <h1>Cart Items</h1>
+                <h2>Cart Items</h2>
                 <span x-text="'$' + total"></span>
             </div>
             <hr />
