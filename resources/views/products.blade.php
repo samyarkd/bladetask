@@ -62,33 +62,9 @@
 
         <!-- Products -->
         <section class="products">
-            <template x-for="product in products">
-                <div class="products__item" @click="modalProductId=product.id">
-                    <div>
-                        <!-- image -->
-                        <img loading="lazy" :alt="product.title" :src="product.image" />
-                        <!-- title -->
-                        <h2 class="section-title" x-text="product.title"></h2>
-                        <!-- price and like -->
-                        <div class="products__item--like">
-                            <p x-text="'$'+product.price"></p>
-                            <div data-react-component="LikeButton"
-                                data-react-props='@json(["iconSvg" => svg("css-heart")->toHtml()])'></div>
-                        </div>
-                        <!-- desc -->
-                        <p class="section-subtitle" x-text="product.description"></p>
-                    </div>
-
-                    <!-- Actions -->
-                    <button x-show="!cart.includes(product.id)" class="button button--dark"
-                        @click="addToCart(product.id, $event)">Add to
-                        cart</button>
-
-                    <button x-show="cart.includes(product.id)" class="button "
-                        @click="removeFromCart(product.id, $event)">Remove
-                        from cart</button>
-                </div>
-            </template>
+            @foreach ($data as $product)
+                <x-product :product="$product" />
+            @endforeach
             <!-- backdrop -->
             <div x-show="modalProductId !== null" class="products__modal--backdrop"></div>
             <!-- modal -->
