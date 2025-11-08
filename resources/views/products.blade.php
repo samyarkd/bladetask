@@ -69,11 +69,17 @@
                         <img loading="lazy" :alt="product.title" :src="product.image" />
                         <!-- title -->
                         <h2 class="section-title" x-text="product.title"></h2>
-                        <!-- price -->
-                        <p x-text="'$'+product.price"></p>
+                        <!-- price and like -->
+                        <div class="products__item--like">
+                            <p x-text="'$'+product.price"></p>
+                            <div data-react-component="LikeButton"
+                                data-react-props='@json(["iconSvg" => svg("css-heart")->toHtml()])'></div>
+                        </div>
                         <!-- desc -->
                         <p class="section-subtitle" x-text="product.description"></p>
                     </div>
+
+                    <!-- Actions -->
                     <button x-show="!cart.includes(product.id)" class="button button--dark"
                         @click="addToCart(product.id, $event)">Add to
                         cart</button>

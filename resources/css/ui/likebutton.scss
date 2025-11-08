@@ -1,0 +1,29 @@
+.likebutton {
+    &__icon {
+        & path {
+            fill: rgba($color: rgb(220, 43, 43), $alpha: 1);
+        }
+
+        & svg {
+            margin-bottom: -6px;
+        }
+
+        &--liked {
+            & path {
+                fill-rule: unset;
+            }
+        }
+    }
+
+    &:hover {
+        & path {
+            fill: rgba($color: rgb(235, 71, 71), $alpha: 0.8);
+        }
+
+        &__icon--liked {
+            & path {
+                fill-rule: unset;
+            }
+        }
+    }
+}

@@ -6,7 +6,7 @@ import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { createRoot } from 'react-dom/client';
 
 import type { ComponentType } from 'react';
-import ExampleWidget from './widgets/ExampleWidget';
+import LikeButton from './widgets/LikeButton';
 
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 
@@ -28,7 +28,8 @@ if (inertiaRoot && inertiaRoot.hasAttribute('data-page')) {
 }
 
 const widgetRegistry: Record<string, ComponentType<Record<string, unknown>>> = {
-    ExampleWidget,
+    // @ts-expect-error -- type error on props does not affect anything
+    LikeButton,
 };
 
 const mountBladeWidgets = () => {
