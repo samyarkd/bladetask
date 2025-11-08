@@ -60,6 +60,10 @@
         <main class="site-main">
             @yield('content')
         </main>
+
+        <!-- Footer -->
+
+        <x-footer />
     </div>
 </body>
 
