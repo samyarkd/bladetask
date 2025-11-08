@@ -2,7 +2,7 @@
 
 
 @section('content')
-  <div class="content-grid">
-    hello fam this is homepage
-  </div>
+  <h1>
+    Home Page
+  </h1>
 @endsection

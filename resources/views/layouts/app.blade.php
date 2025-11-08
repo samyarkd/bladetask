@@ -25,9 +25,7 @@
             <div class="site-header__inner">
                 <!-- Logo -->
                 <div class="site-header__brand">
-                    <span class="brand-badge">
-                        {{ str(config('app.name', 'Laravel'))->substr(0, 2)->upper() }}
-                    </span>
+                    <x-css-shopping-bag />
                     <div>
                         <h1 class="site-title">{{ config('app.name', 'Laravel') }}</h1>
                         <p class="site-subtitle">Basic example of a shop and product list.</p>
