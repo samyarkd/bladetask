@@ -6,7 +6,16 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
+    <!-- Title -->
     <title>{{ config('app.name', 'Laravel') }}</title>
+    <!-- Description -->
+    <meta name="description" content="Basic shopproducts page showcase">
+    <!-- Keywords -->
+    <meta name="keywords" content="shop, products, buy">
+    <!-- Author -->
+    <meta name="author" content="Samyar Koei">
+
+
 
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -14,6 +23,12 @@
 
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600" rel="stylesheet" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="{{ config('app.name', 'Laravel') }}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="{{ url()->current() }}" />
+    <meta property="og:image" content="{{ asset('images/og-image.jpg') }}" />
 
     @viteReactRefresh
     @vite(['resources/css/app.scss', 'resources/js/app.tsx'])
