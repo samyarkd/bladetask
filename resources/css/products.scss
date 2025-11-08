@@ -1,4 +1,5 @@
 @use 'mixins/utils.mixins.scss' as utils;
+@use 'mixins/backdrop.scss';
 @use 'animations/common.scss';
 
 .content-grid {
@@ -92,11 +93,7 @@
         }
 
         &--backdrop {
-            position: fixed;
-            inset: 0;
-            z-index: 10;
-            background-color: rgba($color: #000000, $alpha: 0.4);
-            cursor: pointer;
+            @include backdrop.backdrop;
         }
     }
 }

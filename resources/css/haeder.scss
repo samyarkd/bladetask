@@ -16,6 +16,12 @@
         align-items: center;
         justify-content: space-between;
         padding: 1rem 0;
+
+        & > button {
+            @include utils.for-tablet {
+                display: none;
+            }
+        }
     }
 
     &__brand {
@@ -51,7 +57,6 @@
         }
 
         & .site-subtitle {
-            margin: 0.25rem 0 0;
             font-size: 0.85rem;
             color: var(--color-muted);
         }
@@ -63,8 +68,14 @@
         align-items: center;
         gap: 3rem;
 
-        @include utils.for-tablet {
-            display: flex;
+        &--mobile {
+            display: unset;
+        }
+
+        &--desktop {
+            @include utils.for-tablet {
+                display: flex;
+            }
         }
 
         & a.active {

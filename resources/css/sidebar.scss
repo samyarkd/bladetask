@@ -1,0 +1,46 @@
+@use 'mixins/utils.mixins.scss' as utils;
+@use 'mixins/backdrop.scss';
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    background-color: #fff;
+    border-left: 1px solid var(--color-border);
+    z-index: 20;
+    padding: 0.75rem;
+
+    @include utils.for-tablet {
+        display: none;
+    }
+
+    &__backdrop {
+        @include backdrop.backdrop;
+    }
+
+    &__transition {
+        transition-property: transform;
+        transition-timing-function: ease-in-out;
+        transition-duration: 200ms;
+        will-change: transform;
+
+        &--enter-start {
+            transform: translateX(-100%);
+        }
+
+        &--enter-end {
+            transform: translateX(0);
+        }
+
+        &--leave-start {
+            transform: translateX(0);
+        }
+
+        &--leave-end {
+            transform: translateX(-100%);
+        }
+    }
+}

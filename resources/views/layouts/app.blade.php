@@ -20,7 +20,7 @@
 </head>
 
 <body class="app-body">
-    <div class="app-shell" x-data="{cart: []}">
+    <div class="app-shell" x-data="{cart: [], sidebarOpen: false}">
         <header class="site-header">
             <div class="site-header__inner">
                 <!-- Logo -->
@@ -35,24 +35,27 @@
                 </div>
 
                 <!-- Nav -->
-                <ul class="site-header__nav" x-data="{active: location.pathname}">
-                    <li>
-                        <a href="{{ route('home') }}" class="site-header__nav__link"
-                            :class="{ 'active': active === '/' }">Home</a>
-                    </li>
-                    <li>
-                        <a href="{{ route('products') }}" class="site-header__nav__link"
-                            :class="{ 'active': active === '/products' }">
-                            Products
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ route('contact') }}" class="site-header__nav__link"
-                            :class="{ 'active': active === '/contact' }">Contact</a>
-                    </li>
-                </ul>
+                <x-navigation showOnMobile="false" />
+
+                <!-- sidebar toggle -->
+                <button class="button button--icon" @click="sidebarOpen = !sidebarOpen">
+                    <x-css-menu />
+                </button>
             </div>
         </header>
+
+        <div x-show="sidebarOpen" class="sidebar__backdrop" @click="sidebarOpen = false"></div>
+        <aside x-show="sidebarOpen" x-transition:enter="sidebar__transition"
+            x-transition:enter-start="sidebar__transition--enter-start"
+            x-transition:enter-end="sidebar__transition--enter-end" x-transition:leave="sidebar__transition"
+            x-transition:leave-start="sidebar__transition--leave-start"
+            x-transition:leave-end="sidebar__transition--leave-end" class="sidebar">
+            <h2>
+                {{ config('app.name', 'Laravel') }}
+            </h2>
+            <!-- Nav menu -->
+            <x-navigation showOnMobile="true" />
+        </aside>
 
         <main class="site-main">
             @yield('content')
